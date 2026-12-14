@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------
-# ---        NixOS-HP configuration file from 19.10.2026 13:02.        ---
+# ---        NixOS-HP configuration file from 14.12.2026 18:05      ---
 # ------------------------------------------------------------------------
 # Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
@@ -38,21 +38,11 @@ in {
   zramSwap.enable = true;
 
   # Network storage.
-  fileSystems."/mnt/smb0" = {
-      device = "//hsvuldo-server/borg";
-      fsType = "cifs";
-      options = [ "username=bogdan" "users" "noauto" "soft" "echo_interval=10" "retrans=2" "closetimeo=3" ];
-  };
-  fileSystems."/mnt/sc" = {
-      device = "//hsvuldo-server/TrueNAS-SC";
-      fsType = "cifs";
-      options = [ "username=bogdan" "users" "noauto" "soft" "echo_interval=10" "retrans=2" "closetimeo=3" "x-gvfs-show" ];
-  };
-  fileSystems."/mnt/sus" = {
-      device = "//hsvuldo-server/sus";
-      fsType = "cifs";
-      options = [ "username=bogdan" "users" "noauto" "soft" "echo_interval=10" "retrans=2" "closetimeo=3" "x-gvfs-show" ];
-  };
+  #fileSystems."/mnt/smb0" = {
+  #    device = "//hsvuldo-server/borg";
+  #    fsType = "cifs";
+  #    options = [ "users" "noauto" "soft" "echo_interval=10" "retrans=2" "closetimeo=3" ];
+  #};
 
   # Set your time zone.
   time.timeZone = "Europe/Kyiv";
@@ -132,118 +122,171 @@ in {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    wireplumber.enable = true;
+    # WirePlumber + crackling under load fix.
+    wireplumber = {
+      enable = true;
+      extraConfig = {
+        "99-crackling-fix" = {
+          "api.alsa.period-size" = 2048;
+          "api.alsa.headroom" = 8192;
+        };
+      };
+    };
+    extraConfig.pipewire = {
+      "98-crackling-fix" = {
+        "context.properties" = {
+          "default.clock.rate" = 44100;
+          "default.clock.quantum" = 2048;
+          "default.clock.min-quantum" = 2048;
+          "default.clock.max-quantum" = 8192;
+        };
+      };
+    };
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
+  # User applications, grouped by category.
   users.users.wynz = {
     isNormalUser = true;
     extraGroups = [ "wheel" "camera" "media" "audio" "video" "render" "kvm" "lp" "lpadmin" "wireshark" ];
     packages = with pkgs; [
+      ### Internet & transfers
       aria2
-      aw-server-rust awatcher
-      apktool
-      android-tools
-      uget
-      yt-dlp
       brave
-      thunderbird
-      bleachbit
-      brasero
-      gnome-disk-utility
-      kdePackages.kamoso
-      kdePackages.qrca
-      borgbackup
-      nextcloud-client
-      doublecmd
-      meld
-      kdePackages.kompare
-      tree
-      czkawka
-      curtail
-      libreoffice-qt6-fresh
+      yt-dlp
+      localsend
+      remmina               # RDP (xfreerdp incl. audio redirection), VNC, SSH
+      rustdesk-flutter      # work sessions over VPN
+      anydesk               # regular tech assistance
+
+      ### PIM
+      kdePackages.kontact   # superseded by Merkuro in KDE Gear 26.12.
+
+      ### Documents & office
+      libreoffice-qt-stable
+      calibre
+      pdfcraft
       hunspell
       hunspellDicts.uk_UA
       hunspellDicts.en_US-large
       hunspellDicts.en_GB-large
-      onlyoffice-desktopeditors
+
+      ### Graphics
+      gimp3
+      curtail
+
+      ### Audio & video
       vlc
       handbrake
       mediainfo-gui
       audacity
       easyeffects
-      ffmpeg-full
       obs-studio
-      pdfarranger
-      localsend
-      filezilla
-      rustdesk-flutter
-      remmina
-      angryipscanner
-      gimp3
-      pinta
-      krita
-      luanti-client
-      calibre
       kdePackages.kdenlive
-      kdePackages.falkon
+      filmcraft             # Shortcut absent for some reason?
+      ffmpeg-full           # kept deliberately: full codec set for video editing
+
+      ### Burning & disks (GUI)
+      kdePackages.k3b
+
+      ### Development & inspection
+      apktool
+      android-tools
+      kdiff3 # meld, kompare replaced
+      tree
+
+      ### Data, sync & cleanup
+      aw-server-rust
+      awatcher
+      borgbackup
+      czkawka
       kdePackages.filelight
-      kdePackages.ktorrent
+      kdePackages.sweeper
+
+      ### Mobile devices & cameras
+      kdePackages.kamera     # KCM for PTP cameras; Dolphin browses devices
+                             # via mtp:// and gphoto2:// KIO slaves
+
+      ### Desktop utilities
+      kdePackages.kamoso
+      kdePackages.qrca
       kdePackages.kalk
       kdePackages.kclock
-      kdePackages.kcolorchooser
       kdePackages.kcharselect
+      kdePackages.dolphin-plugins
+
+      ### Fun
+      luanti-client
+      bottles
     ];
   };
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-   environment.systemPackages = with pkgs; [
-      wget
-      mc
-      unrar-wrapper
-      p7zip
-      zip
-      bc
-      file
-      symlinks
-      links2
-      htop
-      psmisc
-      microcode-intel
-      intel-gpu-tools
-      inteltool
-      intelmetool
-      mesa-demos
-      libva-utils
-      putty
-      screen
-      cifs-utils
-      glib
-      git
-      lm_sensors
-      nmap
-      host
-      ethtool
-      net-tools
-      wol
-      smartmontools
-      inxi
-      fastfetch
-      ventoy-full
-      ntfs3g
-      exfatprogs
-      dosfstools
-      appimage-run
-      libmtp
-      libgphoto2
-      gphoto2fs
-      kdePackages.kamera
-      anydesk
-      bottles
-    ];
+  # System-wide tools only: CLI, filesystems, hardware diagnostics.
+  # Note: glib is kept on purpose — its `gio mount` is used for Samba mounts.
+  #       links2 is kept as the rescue browser when the DE breaks.
+  environment.systemPackages = with pkgs; [
+    ### Core utilities
+    wget
+    bc
+    newt
+    file
+    zip
+    _7zip-zstd
+    unrar-free
+    unar
+    symlinks
+    mc
+    htop
+    psmisc
+    git
+
+    ### Filesystems & imaging
+    ntfs3g
+    exfatprogs
+    dosfstools
+    cifs-utils
+    ventoy-full
+    appimage-run
+
+    ### Hardware & monitoring
+    lm_sensors
+    smartmontools
+    mesa-demos
+    libva-utils
+    fastfetch
+    usbutils
+    ### Disks (GUI) — MUST stay in systemPackages: polkit only registers
+    ### .policy files from the system environment. In user packages its
+    ### org.kde.kpmcore.externalcommand.policy is never loaded and the UI
+    ### is grayed out with polkit errors.
+    kdePackages.partitionmanager
+
+    ### Networking
+    nmap
+    arp-scan
+    host
+    ethtool
+    wol
+
+    ### Device access
+    libmtp                 # CLI tools only; kio-extras pulls the library
+                           # transitively for Dolphin — verify with:
+                           # nix why-depends nixpkgs#kdePackages.kio-extras nixpkgs#libmtp
+    libgphoto2             # same story: CLI `gphoto2` tool; library is a
+                           # transitive kio-extras/kamera dependency
+    # gphoto2fs            # REMOVED: FUSE-mounts a camera, which Dolphin's
+                           # gphoto2:// KIO slave already covers. Re-add only
+                           # if you need a real path for non-KDE apps.
+
+    ### Rescue & low-level
+    links2                # works without a running DE
+    glib                  # provides `gio mount` for Samba/network mounts
+  ];
+
+  # Exclude apps I do not need or do the same job as the ones declared.
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [ merkuro okular ];
 
   # Allow Unfree packages + Anti-Anti-Ventoy&Minetest overlay.
   nixpkgs.overlays = [
@@ -258,7 +301,6 @@ in {
   ];
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
-      "microcode-intel"
       "anydesk"
       "ventoy"
       "printer-driver-xprinter"
@@ -286,7 +328,6 @@ in {
       dumpcap.enable = true;
     };
     tmux.enable = true;
-    gphoto2.enable = true;
   };
   services.geoclue2.enable = true;
 
@@ -407,8 +448,8 @@ in {
     networkmanager.enable = true;
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 21115 21116 21117 53317 ];
-      allowedUDPPorts = [ 9 21116 53317 ];
+      allowedTCPPorts = [ 53317 ];
+      allowedUDPPorts = [ 9 53317 ];
     };
     interfaces = {
       enp0s25 = {
