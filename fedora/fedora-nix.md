@@ -15,4 +15,23 @@ experimental-features = nix-command flakes
 
 4. forgot what this does, but run: `nix flake show nixpkgs`
 
-5. install your apps: `nix profile add nixpkgs#telegram-desktop`
+5. add yourself to trusted users:
+
+```bash
+sudo vim nix.custom.conf
+trusted-users = @wheel
+```
+
+6. install your apps: `nix profile add nixpkgs#telegram-desktop`
+
+7. maintain:
+
+- update nix daemon:
+
+```bash
+determinate-nixd version
+sudo determinate-nixd upgrade
+```
+
+- update apps: `nix profile upgrade --all`
+- garbage collect: `nix-collect-garbage -d`
