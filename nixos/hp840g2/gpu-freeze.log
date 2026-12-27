@@ -1,0 +1,210 @@
+[20620.935673] i915 0000:00:02.0: [drm] GPU HANG: ecode 8:0:00000000
+[20620.935685] i915 0000:00:02.0: [drm] GPU error state saved to /sys/class/drm/card1/error
+[20620.936696] i915 0000:00:02.0: [drm] Resetting rcs0 for stopped heartbeat on rcs0
+
+
+---
+
+GPU HANG: ecode 8:0:00000000
+Kernel: 6.18.53 x86_64
+Time: 1790682983 s 288109 us
+Boottime: 20620 s 825085 us
+Uptime: 20593 s 386894 us
+Capture: 4315288000 jiffies; 58354 ms ago
+Reset count: 0
+Suspend count: 0
+Platform: BROADWELL
+Subplatform: 0x1
+PCI ID: 0x1616
+PCI Revision: 0x09
+PCI Subsystem: 103c:2216
+IOMMU enabled?: 0
+RPM wakelock: yes
+PM suspended: no
+GT awake: yes
+CS timestamp frequency: 12500000 Hz, 80 ns
+EIR: 0x00000000
+PGTBL_ER: 0x00000000
+GTIER[0]: 0x09090909
+GTIER[1]: 0x09090909
+GTIER[2]: 0x00000000
+GTIER[3]: 0x00000909
+  fence[0] = 00000000
+  fence[1] = 00000000
+  fence[2] = 00000000
+  fence[3] = 00000000
+  fence[4] = 00000000
+  fence[5] = 00000000
+  fence[6] = 00000000
+  fence[7] = 00000000
+  fence[8] = 00000000
+  fence[9] = 00000000
+  fence[10] = 00000000
+  fence[11] = 00000000
+  fence[12] = 00000000
+  fence[13] = 00000000
+  fence[14] = 00000000
+  fence[15] = 00000000
+  fence[16] = 00000000
+  fence[17] = 00000000
+  fence[18] = 00000000
+  fence[19] = 00000000
+  fence[20] = 00000000
+  fence[21] = 00000000
+  fence[22] = 00000000
+  fence[23] = 00000000
+  fence[24] = 00000000
+  fence[25] = 00000000
+  fence[26] = 00000000
+  fence[27] = 00000000
+  fence[28] = 00000000
+  fence[29] = 00000000
+  fence[30] = 00000000
+  fence[31] = 00000000
+FORCEWAKE: 0x00010001
+ERROR: 0x00000000
+DONE_REG: 0x07ffffff
+FAULT_TLB_DATA: 0x0000001a 0x07bfd5f7
+GTT_CACHE_EN: 0xf0007fff
+available engines: 40403
+slice total: 1, mask=0001
+subslice total: 3
+slice0: 3 subslices, mask=00000007
+slice1: 0 subslices, mask=00000000
+slice2: 0 subslices, mask=00000000
+EU total: 24
+EU per subslice: 8
+has slice power gating: no
+has subslice power gating: no
+has EU power gating: no
+slice0: 3 subslice(s) (0x00000007):
+	subslice0: 8 EUs (0xff)
+	subslice1: 8 EUs (0xff)
+	subslice2: 8 EUs (0xff)
+slice1: 0 subslice(s) (0x00000000):
+	subslice0: 0 EUs (0x0)
+	subslice1: 0 EUs (0x0)
+	subslice2: 0 EUs (0x0)
+slice2: 0 subslice(s) (0x00000000):
+	subslice0: 0 EUs (0x0)
+	subslice1: 0 EUs (0x0)
+	subslice2: 0 EUs (0x0)
+graphics version: 8
+media version: 8
+graphics stepping: **
+media stepping: **
+gt: 2
+memory-regions: 0x21
+page-sizes: 0x1000
+platform: BROADWELL
+ppgtt-size: 48
+ppgtt-type: 2
+dma_mask_size: 39
+is_mobile: no
+require_force_probe: no
+is_dgfx: no
+has_64bit_reloc: yes
+has_64k_pages: no
+gpu_reset_clobbers_display: no
+has_reset_engine: yes
+has_3d_pipeline: yes
+has_flat_ccs: no
+has_global_mocs: no
+has_gmd_id: no
+has_gt_uc: no
+has_heci_pxp: no
+has_heci_gscfi: no
+has_guc_deprivilege: no
+has_guc_tlb_invalidation: no
+has_l3_ccs_read: no
+has_l3_dpf: no
+has_llc: yes
+has_logical_ring_contexts: yes
+has_logical_ring_elsq: no
+has_media_ratio_mode: no
+has_mslice_steering: no
+has_oa_bpc_reporting: no
+has_oa_slice_contrib_limits: no
+has_oam: no
+has_one_eu_per_fuse_bit: no
+has_pxp: no
+has_rc6: yes
+has_rc6p: no
+has_rps: yes
+has_runtime_pm: yes
+has_snoop: no
+has_coherent_ggtt: yes
+tuning_thread_rr_after_dep: no
+unfenced_needs_alignment: no
+hws_needs_physical: no
+has_pooled_eu: no
+Has logical contexts? yes
+scheduler: 0x1b
+i915.modeset=-1
+i915.enable_guc=0
+i915.guc_log_level=-1
+i915.guc_firmware_path=(null)
+i915.huc_firmware_path=(null)
+i915.gsc_firmware_path=(null)
+i915.memtest=no
+i915.mmio_debug=0
+i915.reset=3
+i915.inject_probe_failure=0
+i915.force_probe=
+i915.request_timeout_ms=20000
+i915.lmem_size=0
+i915.lmem_bar_size=0
+i915.enable_hangcheck=yes
+i915.error_capture=yes
+i915.enable_gvt=no
+i915.enable_debug_only_api=no
+display version: 8
+display stepping: **
+cursor_needs_physical: no
+has_cdclk_crawl: no
+has_cdclk_squash: no
+has_ddi: yes
+has_dp_mst: yes
+has_dsb: no
+has_fpga_dbg: yes
+has_gmch: no
+has_hotplug: yes
+has_hti: no
+has_ipc: no
+has_overlay: no
+has_psr: yes
+has_psr_hw_tracking: yes
+overlay_needs_physical: no
+supports_tv: no
+has_hdcp: no
+has_dmc: no
+has_dsc: no
+rawclk rate: 24000 kHz
+i915.dmc_firmware_path=
+i915.vbt_firmware=
+i915.lvds_channel_mode=0
+i915.panel_use_ssc=-1
+i915.vbt_sdvo_panel_type=-1
+i915.enable_dc=0
+i915.enable_dpt=yes
+i915.enable_dsb=yes
+i915.enable_flipq=no
+i915.enable_sagv=yes
+i915.disable_power_well=-1
+i915.enable_ips=yes
+i915.invert_brightness=0
+i915.edp_vswing=0
+i915.enable_dpcd_backlight=-1
+i915.load_detect_test=no
+i915.force_reset_modeset_test=no
+i915.disable_display=no
+i915.verbose_state_checks=yes
+i915.nuclear_pageflip=no
+i915.enable_dp_mst=yes
+i915.enable_fbc=0
+i915.enable_psr=0
+i915.enable_panel_replay=-1
+i915.psr_safest_params=no
+i915.enable_psr2_sel_fetch=yes
+i915.enable_dmc_wl=-1
+DERRMR: 0x2070ef2f
